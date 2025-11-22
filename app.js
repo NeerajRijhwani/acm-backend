@@ -10,9 +10,10 @@ import { PrismaClient } from "@prisma/client";
 import cookieParser from "cookie-parser";
 import announcerouter from "./router/announcement.router.js";
 import contactrouter from "./router/contact.router.js";
-import { rateLimit } from 'express-rate-limit';
+import { rateLimit } from "express-rate-limit";
 import teamRouter from "./router/team_update.router.js";
 import formRouter from "./router/form.router.js";
+import certificaterouter from "./router/certificate.router.js";
 
 const prisma = new PrismaClient();
 dotenv.config();
@@ -64,6 +65,7 @@ app.use("/api/announcement", announcerouter);
 app.use("/api/contact", contactrouter);
 app.use("/api/team_update", teamRouter);
 app.use("/api/form", formRouter);
+app.use("/api/certificate", certificaterouter);
 
 app.get("*", async (req, res) => {
   try {
